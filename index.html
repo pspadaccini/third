@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>SNAPPLACE v2-fix - Trova luoghi e negozi intorno a te</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="brand-container">
+                <h1 class="brand-title">SNAPPLACE</h1>
+                <span class="version-badge">v2</span>
+            </div>
+            <p class="hero-subtitle">Trova luoghi e negozi intorno a te, scopri promozioni e dettagli in uno scatto</p>
+        </div>
+        <div class="hero-bg"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Search and Controls -->
+            <div class="controls-section">
+                <div class="search-container">
+                    <input type="text" 
+                           id="search-input" 
+                           class="search-input" 
+                           placeholder="Cerca (es: idraulico Torino)"
+                           autocomplete="off">
+                    <div class="search-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="M21 21l-4.35-4.35"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="view-toggle">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="view-toggle" class="toggle-input">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-text">Vista libreria</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Results Grid -->
+            <div class="results-section">
+                <div id="shops-grid" class="shops-grid mosaic-view">
+                    <!-- Shop cards will be inserted here by JavaScript -->
+                </div>
+                
+                <div id="no-results" class="no-results hidden">
+                    <div class="no-results-icon">🔍</div>
+                    <h3>Nessun risultato trovato</h3>
+                    <p>Prova a modificare i termini di ricerca</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Detail Modal -->
+    <div id="detail-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            
+            <div class="modal-body">
+                <div class="detail-image">
+                    <img id="detail-img" src="" alt="">
+                </div>
+                
+                <div class="detail-info">
+                    <h2 id="detail-title"></h2>
+                    <div id="detail-tags" class="detail-tags"></div>
+                    
+                    <div class="detail-section">
+                        <h3>Posizione</h3>
+                        <p id="detail-address"></p>
+                        <div id="detail-map" class="map-container"></div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h3>Iniziative e Promozioni del Momento</h3>
+                        <div id="detail-promotions" class="promotions-content"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
